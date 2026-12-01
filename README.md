@@ -1,42 +1,69 @@
-# PEDALProof-Bicycle_Accident_CloudStorage
+# PedalProof: Data Engineering to Prevent Bicycle Collisions
 
-PEDAL PROOF: Data Engineering to Prevent Bicycle Collisions
+An end-to-end cloud pipeline that turns raw municipal crash reports into analysis city planners can act on, covering **500,000+ bicycle crash records** across three US cities.
 
-I am excited to present our data engineering project on safe city cycling in the United States.
-Under the guidance of Prof. Schenita Floyd, PhD, Our team has devoted five precious tools and combined them into an end-to-end cloud pipeline which cleanses and processes raw crash data into action data for city planners and public safety activists.
+Academic project at the University of North Texas under Prof. Schenita Floyd, PhD.
 
-Problem
-Cyclists are exposed to tens of thousands of deaths and injuries every year through dangerous roads, dangerous drivers, and poor infrastructure. We wondered if we could search for patterns in the crashes from publicly released accident reports/datasets from:
+## Problem
 
-https://www.pedbikedata.org/
+Tens of thousands of cyclists are killed or injured each year on US roads. Crash data is published by cities, but it arrives inconsistent, unvalidated and in formats that resist analysis. The question we set out to answer: do the crashes follow patterns clear enough to act on?
 
-New York City
-Tempe, Arizona
-San Diego, California
+## Data
 
-What We Built:
-We built a cloud data pipeline with:
-OpenRefine – Data cleaning (outlier correction, type casting, normalization)
-Hive – Crash query HDFS to crash data sets
-SparkSQL – Scale-out data analysis using SparkSQL
-BigQuery – Scale-out time series & seasonality crash analysis and aggregation
-GCP – Central data processing and storage
+Source: [pedbikedata.org](https://www.pedbikedata.org/)
 
-Key Findings
-Brooklyn had the highest number of cyclist crash events (~26,000 in NYC).
-Day-night was the main cause of most crashes, 3–6 PM primarily.
-The best-represented cyclists were 16–25-year-old males.
-Rider behaviors such as reckless riding and giving way were the main causes—not weather.
-Night-time crashes, although fewer in number, tended to be fatal.
-What We Recommend
-More segregated cycle lanes in top-performing boroughs
-Public campaigns during times of peak-crash window times
-Boost nighttime illumination & visibility kit uptake
-Enhance crash data gathering such as behavior/environmental information
-Second, secondly, we also created interactive dashboards in Tableau to share those insights with stakeholders.
+| City | Coverage |
+| --- | --- |
+| New York City | Full crash reporting |
+| Tempe, Arizona | Full crash reporting |
+| San Diego, California | Full crash reporting |
 
-Data engineering isn't magic on the back-end, it’s a method for making the actual world better. Do you care about smarter cities and safer travel? Just have a look.
+## Pipeline
 
-Team:Yogesh Meka - Teja Sai Srinivas Kunisetty - Divyasree Pithani - Siva Karthik Sangaraju - Sai Bhargav Dasaraju - Pranavi Battula
+| Stage | Tool | What it does |
+| --- | --- | --- |
+| Cleaning | OpenRefine | Outlier correction, type casting, normalisation |
+| Storage | HDFS | Raw landing layer |
+| Query | Hive | Structured access over the raw crash tables |
+| Analysis | SparkSQL | Distributed aggregation across the combined dataset |
+| Warehouse | BigQuery | Time series and seasonality analysis |
+| Platform | GCP | Central processing and storage |
+| Reporting | Tableau | Stakeholder dashboards |
 
-#DataEngineering #UrbanSafety #GCP #Hive #BigQuery #SparkSQL #OpenRefine #BicycleSafety #Tableau #SmartCities #Teamwork #CloudEngineering
+Validation runs at three layers: raw, staging and analysis.
+
+## Findings
+
+**Crashes concentrate geographically.** Brooklyn alone accounts for roughly 26,000 cyclist crash events in New York City, more than any other borough.
+
+**They concentrate in time.** The 3pm to 6pm window carries the heaviest crash volume.
+
+**They concentrate demographically.** Males aged 16 to 25 are the most represented group in the data.
+
+**Behaviour outweighs weather.** Rider behaviours such as reckless riding and failure to yield are the dominant contributing causes. Weather is not. This was the result that most changed how we read the data.
+
+**Night crashes are rarer but more severe.** Fewer crashes happen after dark, but a higher proportion of them are fatal, which means raw crash counts understate night-time risk.
+
+## Recommendations
+
+1. Prioritise segregated cycle lanes in the boroughs carrying the highest crash volume.
+2. Target public safety campaigns at the 3pm to 6pm window rather than spreading them evenly.
+3. Improve night-time lighting and promote visibility equipment, since severity rather than frequency is the night-time problem.
+4. Extend crash data collection to capture behavioural and environmental detail, which is currently the weakest part of the source data.
+
+## Repository contents
+
+| File | Contents |
+| --- | --- |
+| `PEDAL PROOF final & bonus.docx` | Full written report |
+| `finalbicycle.pptx` | Presentation deck |
+
+The pipeline code is not currently committed to this repository.
+
+## Team
+
+Yogesh Meka, Teja Sai Srinivas Kunisetty, Divyasree Pithani, Siva Karthik Sangaraju, Sai Bhargav Dasaraju, Pranavi Battula.
+
+## Tech
+
+GCP, BigQuery, Apache Hive, HDFS, SparkSQL, PySpark, OpenRefine, Tableau.
